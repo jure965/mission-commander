@@ -24,10 +24,14 @@ def preprocess(entries):
         entry.pub = datetime.fromtimestamp(timestamp).replace(tzinfo=utc)
 
 
-def get_torrents(feed: Feed) -> List[Torrent]:
-    d = feedparser.parse(feed.url)
-
+def parse(feed_url: str):
+    d = feedparser.parse(feed_url)
     preprocess(d.entries)
+    return d
+
+
+def get_torrents(feed: Feed) -> List[Torrent]:
+    d = parse(feed.url)
 
     if feed.chronological:
         d.entries.sort(key=lambda x: x.pub)
