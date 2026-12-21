@@ -20,6 +20,8 @@ from rss.views import (
     TorrentDeleteView,
     TorrentCreateView,
     SearchView,
+    PrepareDownloadView,
+    DownloadView,
 )
 
 urlpatterns = [
@@ -46,4 +48,8 @@ urlpatterns = [
     path("logout/", LogoutView.as_view(), name="logout"),
     path("setup/", SetupView.as_view(), name="setup"),
     path("search/", SearchView.as_view(), name="search"),
+    path(
+        "search/prepare/", PrepareDownloadView.as_view(), name="search-prepare-download"
+    ),
+    path("search/download/", DownloadView.as_view(), name="search-download"),
 ]

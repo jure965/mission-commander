@@ -1,0 +1,20 @@
+{% extends "search/base.html" %}
+
+{% block title %}Download{% endblock %}
+
+{% block content %}
+    <h1>Download</h1>
+    <form method="post" action="{% url 'search-download' %}">
+        {% csrf_token %}
+        <label for="download_dir">Download dir</label>
+        <input id="download_dir" type="text">
+        <label for="torrent_client">Torrent client</label>
+        <select id="torrent_client">
+            {% for tc in torrent_clients %}
+            <option value="{{ tc.id }}">{{ tc.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" name="action" value="download_selected">Download</button>
+    </form>
+    <p>you are here</p>
+{% endblock %}

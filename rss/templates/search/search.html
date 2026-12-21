@@ -6,16 +6,22 @@
     <h1>Search</h1>
     <form method="get" action="{% url 'search' %}">
         <div class="input-group mb-3">
-            <input type="text" class="form-control" name="q" placeholder="Search torrents..." value="{{ request.GET.q }}">
+            <label for="searchbox" class="d-none"></label>
+            <input id="searchbox" type="text" class="form-control" name="q" placeholder="Search torrents..." value="{{ request.GET.q }}">
             <button class="btn btn-outline-secondary" type="submit">Search</button>
         </div>
     </form>
 
     {% if query %}
         {% if results %}
+            <form method="post" action="{% url 'search-prepare-download' %}">
+                {% csrf_token %}
+                <button type="submit" name="action" value="download_selected">Download</button>
+            </form>
             <table class="table">
                 <thead>
                     <tr>
+                        <th scope="col"><input type="checkbox" id="select-all"></th>
                         <th scope="col">Name</th>
                         <th scope="col">Date</th>
                     </tr>
@@ -23,7 +29,8 @@
                 <tbody>
                     {% for result in results %}
                         <tr>
-                            <td><a href="{{ result.guid }}" target="_blank">{{ result.title }}<a></a></td>
+                            <td><input type="checkbox" name="selected_items" value="{{ result.link }}"></td>
+                            <td><a href="{{ result.guid }}" target="_blank">{{ result.title }}</a></td>
                             <td>{{ result.pub|date:"n. j. Y H:i" }}</td>
                         </tr>
                     {% endfor %}
@@ -32,6 +39,13 @@
         {% else %}
             <p>No torrents found matching your search.</p>
         {% endif %}
+        <script>
+            document.getElementById('select-all').addEventListener('change', function() {
+                const checkboxes = document.querySelectorAll('input[name="selected_items"]');
+                checkboxes.forEach(checkbox => {
+                    checkbox.checked = this.checked;
+                });
+            });
+        </script>
     {% endif %}
-
 {% endblock %}
